@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ice: #F8FFFE;
+  --color-teal: #0B7E7E;
+  --color-teal-dark: #065656;
+  --color-mint: #4DC9C9;
+  --color-teal-light: #E8F8F8;
+  --color-coral: #FF6B6B;
+  --color-ink: #0D2B2B;
+  --color-subtle: #4A7070;
+  --color-card: #FFFFFF;
+  --color-border: #D0ECEC;
+  --color-success: #22C55E;
+
+  --font-tajawal: 'Tajawal', sans-serif;
+  --font-dm: 'DM Sans', sans-serif;
+}
+
+/* ===== BASE ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: #F8FFFE;
+  color: #0D2B2B;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  56% { transform: scale(1); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.heartbeat {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.slide-right {
+  animation: slide-right 0.5s ease forwards;
+}
+
+/* ===== FORM STYLES ===== */
+.form-input {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-input:focus {
+  border-color: #0B7E7E;
+  box-shadow: 0 0 0 3px rgba(11, 126, 126, 0.15);
+  outline: none;
+}
+
+/* ===== SERVICE CARDS ===== */
+.service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border-top: 3px solid transparent;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(11, 126, 126, 0.12);
+  border-top-color: #0B7E7E;
+}
+
+/* ===== DOCTOR CARDS ===== */
+.doctor-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(11, 126, 126, 0.1);
+}
+
+/* ===== BLOG CARDS ===== */
+.blog-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(11, 126, 126, 0.1);
+}
+.blog-card:hover .blog-img {
+  filter: brightness(1.05);
+}
+
+/* ===== BOOKING STEPS ===== */
+.step-circle {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.step-circle.active {
+  background-color: #0B7E7E;
+  color: white;
+  transform: scale(1.1);
+}
+.step-line {
+  transition: background-color 0.3s ease;
+}
+.step-line.active {
+  background-color: #0B7E7E;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FFFE;
+}
+::-webkit-scrollbar-thumb {
+  background: #0B7E7E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #065656;
+}
+
+/* ===== CORAL BUTTON PRESS ===== */
+.btn-coral {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease;
+}
+.btn-coral:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+.btn-coral:hover {
+  background-color: #e55a5a;
+}
+
+/* ===== HORIZONTAL SCROLL SNAP ===== */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-snap-x > * {
+  scroll-snap-align: start;
+}
